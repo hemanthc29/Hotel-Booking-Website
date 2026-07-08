@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage My Bookings | Aura Stays</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .my-bookings-layout {
+      padding-top: 100px;
+      margin-bottom: 5rem;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Page Loader Overlay -->
+  <div class="loader-overlay" id="page-loader">
+    <div class="spinner"></div>
+    <h2 style="font-family: var(--font-heading); color: var(--text-secondary);">Retrieving Bookings...</h2>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="header-nav">
+    <div class="container nav-container">
+      <a href="../index.html" class="logo">Aura<span>Stays</span></a>
+      
+      <!-- Desktop Links -->
+      <nav>
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="./hotels.html">Hotels</a></li>
+          <li><a href="./deals.html">Deals</a></li>
+          <li><a href="./my-bookings.html" class="active">My Bookings</a></li>
+          <li><a href="./about.html">About Us</a></li>
+          <li><a href="./contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Navigation Actions -->
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle-btn" aria-label="Toggle Theme">
+          <svg class="sun-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707.707M12 8a4 4 0 100 8 4 4 0 000-8z"/>
+          </svg>
+          <svg class="moon-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+          </svg>
+        </button>
+
+        <button class="hamburger" id="hamburger-btn" aria-label="Toggle Mobile Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Menu Drawer -->
+  <div class="mobile-nav" id="mobile-nav-drawer">
+    <ul class="mobile-nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="./hotels.html">Hotels</a></li>
+      <li><a href="./deals.html">Deals</a></li>
+      <li><a href="./my-bookings.html" class="active">My Bookings</a></li>
+      <li><a href="./about.html">About Us</a></li>
+      <li><a href="./contact.html">Contact</a></li>
+    </ul>
+  </div>
+
+  <!-- Booking Management Container -->
+  <div class="container">
+    <div class="my-bookings-layout" data-animate="fade-in">
+      <div style="margin-bottom: 2.5rem; text-align: center;">
+        <h1 style="font-size: 2.25rem; margin-bottom: 0.5rem;">Your Booking History</h1>
+        <p style="color: var(--text-secondary);">Manage and monitor your past, current, and future hotel bookings. Retrieve receipt logs.</p>
+      </div>
+      
+      <!-- List container loaded dynamically by MyBookingsHandler -->
+      <div id="my-bookings-container">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="grid footer-grid">
+        <div class="footer-col">
+          <a href="../index.html" class="logo" style="color: white;">Aura<span>Stays</span></a>
+          <p>Redefining luxury travel booking across global hot-spots. Safe payments, elite ratings, and dedicated butler hospitality.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook">FB</a>
+            <a href="#" aria-label="Twitter">TW</a>
+            <a href="#" aria-label="Instagram">IG</a>
+            <a href="#" aria-label="LinkedIn">LI</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Popular Destinations</h4>
+          <ul>
+            <li><a href="./hotels.html?dest=Dubai">Dubai, UAE</a></li>
+            <li><a href="./hotels.html?dest=Singapore">Marina Bay, Singapore</a></li>
+            <li><a href="./hotels.html?dest=Paris">Champs-Élysées, Paris</a></li>
+            <li><a href="./hotels.html?dest=London">Chelsea, London</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Customer Support</h4>
+          <ul>
+            <li><a href="./contact.html">Help Center</a></li>
+            <li><a href="./about.html">Company Bio</a></li>
+            <li><a href="./my-bookings.html">Cancel Reservation</a></li>
+            <li><a href="./about.html">Privacy & Policies</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Newsletter</h4>
+          <p>Subscribe to unlock early-bird discounts and VIP invitations.</p>
+          <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed to VIP Newsletter!'); this.reset();">
+            <input type="email" placeholder="Your email address" required aria-label="Newsletter email">
+            <button type="submit" class="btn btn-primary" style="padding: 0 1rem; font-size: 0.85rem;">Join</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Aura Stays. All rights reserved.</p>
+        <p>Designed with luxury in mind.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

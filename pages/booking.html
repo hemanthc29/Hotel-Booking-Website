@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Complete Reservation | Aura Stays</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .booking-layout {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 2.5rem;
+      padding-top: 100px;
+      margin-bottom: 5rem;
+    }
+
+    .summary-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      position: sticky;
+      top: 90px;
+      height: fit-content;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.75rem;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+    }
+
+    .summary-line.total {
+      border-top: 1px solid var(--border-color);
+      padding-top: 1rem;
+      margin-top: 1rem;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 900px) {
+      .booking-layout {
+        grid-template-columns: 1fr;
+      }
+      .summary-card {
+        position: relative;
+        top: 0;
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Page Loader Overlay -->
+  <div class="loader-overlay" id="page-loader">
+    <div class="spinner"></div>
+    <h2 style="font-family: var(--font-heading); color: var(--text-secondary);">Validating Details...</h2>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="header-nav">
+    <div class="container nav-container">
+      <a href="../index.html" class="logo">Aura<span>Stays</span></a>
+      
+      <!-- Desktop Links -->
+      <nav>
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="./hotels.html" class="active">Hotels</a></li>
+          <li><a href="./deals.html">Deals</a></li>
+          <li><a href="./my-bookings.html">My Bookings</a></li>
+          <li><a href="./about.html">About Us</a></li>
+          <li><a href="./contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Navigation Actions -->
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle-btn" aria-label="Toggle Theme">
+          <svg class="sun-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707.707M12 8a4 4 0 100 8 4 4 0 000-8z"/>
+          </svg>
+          <svg class="moon-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+          </svg>
+        </button>
+
+        <button class="hamburger" id="hamburger-btn" aria-label="Toggle Mobile Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Menu Drawer -->
+  <div class="mobile-nav" id="mobile-nav-drawer">
+    <ul class="mobile-nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="./hotels.html" class="active">Hotels</a></li>
+      <li><a href="./deals.html">Deals</a></li>
+      <li><a href="./my-bookings.html">My Bookings</a></li>
+      <li><a href="./about.html">About Us</a></li>
+      <li><a href="./contact.html">Contact</a></li>
+    </ul>
+  </div>
+
+  <!-- Booking Checkout Layout Container -->
+  <div class="container">
+    <div class="booking-layout">
+      
+      <!-- Left Column: Checkout Guest Details form -->
+      <main>
+        <div class="contact-form-card" data-animate="fade-in">
+          <h2 style="margin-bottom: 0.5rem; font-size: 1.75rem;">Guest Information</h2>
+          <p style="color: var(--text-secondary); margin-bottom: 2rem;">Please fill out the guest details below to lock in the reservation rate.</p>
+          
+          <form id="guest-details-form">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="booking-name">Full Name *</label>
+                <input type="text" id="booking-name" required placeholder="e.g. John Doe">
+              </div>
+              <div class="form-group">
+                <label for="booking-email">Email Address *</label>
+                <input type="email" id="booking-email" required placeholder="e.g. john@example.com">
+              </div>
+              <div class="form-group">
+                <label for="booking-phone">Phone Number *</label>
+                <input type="tel" id="booking-phone" required placeholder="e.g. +971 50 123 4567">
+              </div>
+              <div class="form-group">
+                <label for="booking-nationality">Nationality</label>
+                <input type="text" id="booking-nationality" placeholder="e.g. Canadian">
+              </div>
+              <div class="form-group">
+                <label for="booking-govid">Government ID / Passport No. *</label>
+                <input type="text" id="booking-govid" required placeholder="e.g. N12345678">
+              </div>
+              <div class="form-group">
+                <label for="booking-dob">Date of Birth</label>
+                <input type="date" id="booking-dob">
+              </div>
+              <div class="form-group">
+                <label for="booking-gender">Gender</label>
+                <select id="booking-gender">
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Other">Other / Prefer not to say</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="booking-address">Address</label>
+                <input type="text" id="booking-address" placeholder="e.g. 123 Main St">
+              </div>
+            </div>
+
+            <!-- Booking Specific options & extras -->
+            <h3 style="margin-top: 2rem; margin-bottom: 1.25rem; font-size: 1.25rem;">Booking Parameters & Options</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="booking-checkin">Check-in Date *</label>
+                <input type="date" id="booking-checkin" required>
+              </div>
+              <div class="form-group">
+                <label for="booking-checkout">Check-out Date *</label>
+                <input type="date" id="booking-checkout" required>
+              </div>
+              <div class="form-group">
+                <label for="booking-rooms">Number of Rooms</label>
+                <input type="number" id="booking-rooms" value="1" min="1" max="5">
+              </div>
+              <div class="form-group">
+                <label for="booking-guests">Number of Guests</label>
+                <input type="number" id="booking-guests" value="1" min="1">
+              </div>
+            </div>
+
+            <!-- Addon options checkboxes -->
+            <div style="background: var(--bg-tertiary); padding: 1.25rem; border-radius: var(--radius-md); margin-top: 1.5rem; display: flex; flex-direction: column; gap: 0.75rem;">
+              <label class="checkbox-label" style="font-weight: 600;">
+                <input type="checkbox" id="booking-breakfast">
+                <span>Add Complimentary Breakfast Buffet (+$25 / guest / night)</span>
+              </label>
+              <label class="checkbox-label" style="font-weight: 600;">
+                <input type="checkbox" id="booking-extrabed">
+                <span>Request Extra Bed (+$50 / night / room)</span>
+              </label>
+            </div>
+
+            <div class="form-group" style="margin-top: 1.5rem;">
+              <label for="booking-requests">Special Requests</label>
+              <textarea id="booking-requests" placeholder="e.g. High floor, early check-in, allergy requests..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem; padding: 1rem;">Secure Booking Now</button>
+          </form>
+        </div>
+      </main>
+
+      <!-- Right Column: Checkout Summary -->
+      <aside data-animate="fade-in">
+        <div class="summary-card">
+          <h3 style="margin-bottom: 1.25rem; font-size: 1.35rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.75rem;">Booking Summary</h3>
+          
+          <div style="margin-bottom: 1.5rem;">
+            <strong id="summary-hotel-name" style="font-size: 1.15rem;">Hotel Name</strong>
+            <p id="summary-room-type" style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.25rem;">Room Type Details</p>
+          </div>
+
+          <!-- Price Calculations Details -->
+          <div class="summary-line">
+            <span>Room Charges</span>
+            <span id="calc-room-charges">$0.00</span>
+          </div>
+          <div class="summary-line">
+            <span>Breakfast Charges</span>
+            <span id="calc-breakfast-charges">$0.00</span>
+          </div>
+          <div class="summary-line">
+            <span>Extra Bed Charges</span>
+            <span id="calc-extrabed-charges">$0.00</span>
+          </div>
+          <div class="summary-line">
+            <span>Taxes (12% VAT)</span>
+            <span id="calc-taxes">$0.00</span>
+          </div>
+          <div class="summary-line">
+            <span>Service Charges (8%)</span>
+            <span id="calc-service-charges">$0.00</span>
+          </div>
+          <div class="summary-line" style="color: var(--success);">
+            <span>Discount Applied</span>
+            <span id="calc-discount">-$0.00</span>
+          </div>
+          
+          <div class="summary-line total">
+            <span>Total Amount</span>
+            <span id="calc-total">$0.00</span>
+          </div>
+
+          <!-- Promo code input -->
+          <form id="promo-form" style="display: flex; gap: 0.5rem; margin-top: 2rem;">
+            <input type="text" id="promo-code" placeholder="Promo Code" style="flex-grow: 1; padding: 0.5rem 0.75rem; border-radius: var(--radius-sm); border: 1px solid var(--border-color); background: var(--bg-primary); color: var(--text-primary); font-weight: 600; text-transform: uppercase;">
+            <button type="submit" class="btn btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.85rem;">Apply</button>
+          </form>
+          <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem; text-align: center;">Try codes: <strong>WELCOME10</strong> (10% off) or <strong>LUXURY20</strong> (20% off)</div>
+        </div>
+      </aside>
+      
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="grid footer-grid">
+        <div class="footer-col">
+          <a href="../index.html" class="logo" style="color: white;">Aura<span>Stays</span></a>
+          <p>Redefining luxury travel booking across global hot-spots. Safe payments, elite ratings, and dedicated butler hospitality.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook">FB</a>
+            <a href="#" aria-label="Twitter">TW</a>
+            <a href="#" aria-label="Instagram">IG</a>
+            <a href="#" aria-label="LinkedIn">LI</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Popular Destinations</h4>
+          <ul>
+            <li><a href="./hotels.html?dest=Dubai">Dubai, UAE</a></li>
+            <li><a href="./hotels.html?dest=Singapore">Marina Bay, Singapore</a></li>
+            <li><a href="./hotels.html?dest=Paris">Champs-Élysées, Paris</a></li>
+            <li><a href="./hotels.html?dest=London">Chelsea, London</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Customer Support</h4>
+          <ul>
+            <li><a href="./contact.html">Help Center</a></li>
+            <li><a href="./about.html">Company Bio</a></li>
+            <li><a href="./my-bookings.html">Cancel Reservation</a></li>
+            <li><a href="./about.html">Privacy & Policies</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Newsletter</h4>
+          <p>Subscribe to unlock early-bird discounts and VIP invitations.</p>
+          <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed to VIP Newsletter!'); this.reset();">
+            <input type="email" placeholder="Your email address" required aria-label="Newsletter email">
+            <button type="submit" class="btn btn-primary" style="padding: 0 1rem; font-size: 0.85rem;">Join</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Aura Stays. All rights reserved.</p>
+        <p>Designed with luxury in mind.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

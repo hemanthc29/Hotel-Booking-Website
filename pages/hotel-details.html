@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hotel Details | Aura Stays</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .details-hero {
+      padding-top: 110px;
+      padding-bottom: 3rem;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+    }
+    
+    .details-layout {
+      display: grid;
+      grid-template-columns: 1.8fr 1.2fr;
+      gap: 2.5rem;
+      margin-top: 3rem;
+      margin-bottom: 5rem;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .gallery-main {
+      aspect-ratio: 16/10;
+      background: var(--bg-tertiary);
+    }
+
+    .gallery-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .gallery-side {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .gallery-side-img {
+      background: var(--bg-tertiary);
+      overflow: hidden;
+    }
+
+    .gallery-side-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .details-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .sidebar-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .amenities-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    @media (max-width: 900px) {
+      .details-layout {
+        grid-template-columns: 1fr;
+      }
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+      .gallery-side {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Page Loader Overlay -->
+  <div class="loader-overlay" id="page-loader">
+    <div class="spinner"></div>
+    <h2 style="font-family: var(--font-heading); color: var(--text-secondary);">Loading Details...</h2>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="header-nav">
+    <div class="container nav-container">
+      <a href="../index.html" class="logo">Aura<span>Stays</span></a>
+      
+      <!-- Desktop Links -->
+      <nav>
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="./hotels.html" class="active">Hotels</a></li>
+          <li><a href="./deals.html">Deals</a></li>
+          <li><a href="./my-bookings.html">My Bookings</a></li>
+          <li><a href="./about.html">About Us</a></li>
+          <li><a href="./contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Navigation Actions -->
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle-btn" aria-label="Toggle Theme">
+          <svg class="sun-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707.707M12 8a4 4 0 100 8 4 4 0 000-8z"/>
+          </svg>
+          <svg class="moon-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+          </svg>
+        </button>
+
+        <button class="hamburger" id="hamburger-btn" aria-label="Toggle Mobile Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Menu Drawer -->
+  <div class="mobile-nav" id="mobile-nav-drawer">
+    <ul class="mobile-nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="./hotels.html" class="active">Hotels</a></li>
+      <li><a href="./deals.html">Deals</a></li>
+      <li><a href="./my-bookings.html">My Bookings</a></li>
+      <li><a href="./about.html">About Us</a></li>
+      <li><a href="./contact.html">Contact</a></li>
+    </ul>
+  </div>
+
+  <!-- Hotel Details Hero Header -->
+  <div class="details-hero">
+    <div class="container" data-animate="fade-in">
+      <div style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.5rem;" id="details-stars">
+        <!-- Rendered dynamically -->
+      </div>
+      <h1 id="details-name" style="font-size: 2.5rem; margin-bottom: 0.5rem;">Hotel Name</h1>
+      <p style="color: var(--text-secondary); font-size: 1.05rem;" id="details-location">Location details</p>
+    </div>
+  </div>
+
+  <!-- Details Layout Content -->
+  <div class="container">
+    <div class="details-layout">
+      
+      <!-- Left Column: Gallery, Details, Amenities, FAQ -->
+      <main data-animate="fade-in">
+        
+        <!-- Image Gallery -->
+        <div class="gallery-grid">
+          <div class="gallery-main">
+            <img src="../assets/images/hotels/hotel_deluxe.png" alt="Hotel Exterior Gallery" id="gallery-main-img">
+          </div>
+          <div class="gallery-side">
+            <div class="gallery-side-img"><img src="../assets/images/hotels/hotel_deluxe.png" alt="Lobby view"></div>
+            <div class="gallery-side-img"><img src="../assets/images/hotels/hotel_deluxe.png" alt="Spa and Pool view"></div>
+          </div>
+        </div>
+
+        <h3 style="margin-bottom: 1rem; font-size: 1.5rem;">About the Hotel</h3>
+        <p id="details-description" style="color: var(--text-secondary); margin-bottom: 2rem;">Description goes here...</p>
+
+        <h3 style="margin-bottom: 1.25rem; font-size: 1.5rem;">Hotel Amenities</h3>
+        <div class="amenities-grid" id="details-amenities-grid">
+          <!-- Rendered dynamically -->
+        </div>
+
+        <h3 style="margin-bottom: 1.25rem; font-size: 1.5rem;">Room Availability & Selection</h3>
+        <div class="grid" id="rooms-selection-grid" style="grid-template-columns: 1fr; margin-bottom: 3rem;">
+          <!-- Rendered dynamically -->
+        </div>
+
+        <h3 style="margin-bottom: 1.25rem; font-size: 1.5rem;">Frequently Asked Questions</h3>
+        <div class="faq-accordion" style="margin-bottom: 3rem;">
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>How do I book a hotel?</span>
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="faq-answer">
+              <p style="color: var(--text-secondary);">To book a room, browse the available room types under 'Room Selection' above, click 'Book Room' on your desired choice, and you will be routed to fill in guest information and secure your reservation instantly.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Can I cancel my reservation? Is free cancellation available?</span>
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="faq-answer">
+              <p style="color: var(--text-secondary);">Yes, cancellation policies depend on the rate type chosen. Free cancellation is available for bookings that carry the 'Free Cancellation' badge up to 24 hours prior to check-in. You can cancel reservations easily via the 'My Bookings' tab.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>What documents are required at check-in?</span>
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="faq-answer">
+              <p style="color: var(--text-secondary);">A valid government-issued ID (Passport, National ID, or Driver's License) alongside a credit/debit card under the guest's name is required at check-in for verification and security deposits.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Is breakfast included in the booking rate?</span>
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="faq-answer">
+              <p style="color: var(--text-secondary);">Bookings marked with the 'Breakfast Included' badge include complimentary breakfast for all registered guests. Otherwise, breakfast packages can be added optionally at checkout for $25 per guest per day.</p>
+            </div>
+          </div>
+        </div>
+
+      </main>
+
+      <!-- Right Column: Info Cards & Reviews -->
+      <aside class="details-sidebar" data-animate="fade-in">
+        
+        <!-- Info Card -->
+        <div class="sidebar-card">
+          <h3 style="margin-bottom: 1.25rem; font-size: 1.25rem;">Contact & Location</h3>
+          
+          <div style="display: flex; flex-direction: column; gap: 1rem; font-size: 0.95rem;">
+            <div>
+              <strong>📍 Address:</strong>
+              <p id="details-address" style="color: var(--text-secondary); margin-top: 0.25rem;">Address text</p>
+            </div>
+            <div>
+              <strong>📞 Contact Number:</strong>
+              <p id="details-phone" style="color: var(--text-secondary); margin-top: 0.25rem;">Phone text</p>
+            </div>
+            <div>
+              <strong>⏰ Check-in / Check-out Times:</strong>
+              <p style="color: var(--text-secondary); margin-top: 0.25rem;">Check-in: 14:00 | Check-out: 12:00</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Nearby Attractions -->
+        <div class="sidebar-card">
+          <h3 style="margin-bottom: 1rem; font-size: 1.25rem;">Nearby Attractions</h3>
+          <ul id="details-attractions-list" style="padding-left: 1.25rem; color: var(--text-secondary); font-size: 0.95rem;">
+            <!-- Rendered dynamically -->
+          </ul>
+        </div>
+
+        <!-- Policies -->
+        <div class="sidebar-card">
+          <h3 style="margin-bottom: 1rem; font-size: 1.25rem;">Hotel Policies</h3>
+          <ul id="details-policies-list" style="padding-left: 1.25rem; color: var(--text-secondary); font-size: 0.95rem; line-height: 1.5;">
+            <!-- Rendered dynamically -->
+          </ul>
+        </div>
+
+        <!-- Customer Reviews -->
+        <div class="sidebar-card">
+          <h3 style="margin-bottom: 1.25rem; font-size: 1.25rem;">Customer Reviews</h3>
+          <div id="details-reviews-container">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+      </aside>
+      
+    </div>
+  </div>
+
+  <!-- Back to Top Button -->
+  <button class="back-to-top" id="back-to-top-btn" aria-label="Back to top">
+    <svg fill="currentColor" viewBox="0 0 20 20" width="20" height="20">
+      <path fill-rule="evenodd" d="M14.707 12.707a1 1 0 01-1.414 0L10 9.414l-3.293 3.293a1 1 0 01-1.414-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 010 1.414z" clip-rule="evenodd"/>
+    </svg>
+  </button>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="grid footer-grid">
+        <div class="footer-col">
+          <a href="../index.html" class="logo" style="color: white;">Aura<span>Stays</span></a>
+          <p>Redefining luxury travel booking across global hot-spots. Safe payments, elite ratings, and dedicated butler hospitality.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook">FB</a>
+            <a href="#" aria-label="Twitter">TW</a>
+            <a href="#" aria-label="Instagram">IG</a>
+            <a href="#" aria-label="LinkedIn">LI</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Popular Destinations</h4>
+          <ul>
+            <li><a href="./hotels.html?dest=Dubai">Dubai, UAE</a></li>
+            <li><a href="./hotels.html?dest=Singapore">Marina Bay, Singapore</a></li>
+            <li><a href="./pages/hotels.html?dest=Paris">Champs-Élysées, Paris</a></li>
+            <li><a href="./pages/hotels.html?dest=London">Chelsea, London</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Customer Support</h4>
+          <ul>
+            <li><a href="./contact.html">Help Center</a></li>
+            <li><a href="./about.html">Company Bio</a></li>
+            <li><a href="./my-bookings.html">Cancel Reservation</a></li>
+            <li><a href="./about.html">Privacy & Policies</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Newsletter</h4>
+          <p>Subscribe to unlock early-bird discounts and VIP invitations.</p>
+          <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed to VIP Newsletter!'); this.reset();">
+            <input type="email" placeholder="Your email address" required aria-label="Newsletter email">
+            <button type="submit" class="btn btn-primary" style="padding: 0 1rem; font-size: 0.85rem;">Join</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Aura Stays. All rights reserved.</p>
+        <p>Designed with luxury in mind.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>
